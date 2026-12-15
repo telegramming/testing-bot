@@ -1,3 +1,7 @@
+[build]
+  # Every file in this directory is deployed as an edge function.
+  edge_functions = "src/handlers"
+
 [[edge_functions]]
+  function = "webhook"
   path = "/*"
-  function = "index"

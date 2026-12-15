@@ -1,18 +1,18 @@
-const url = Deno.env.get("API_URL") || "https://api.telegram.org";
-const key = Deno.env.get("API_KEY");
+import { API_KEY, API_URL } from "../config.js";
+
+// Contains the bot token: do not log it.
+const URI = `${API_URL}/${API_KEY}/sendMessage`;
 
 export async function sendMessage(message) {
-    
   try {
-    const fullUrl = `${url}/${key}/sendMessage`
-    console.log(fullUrl)
-    const response = await fetch(fullUrl, {
+    const response = await fetch(URI, {
       method: "POST",
       body: JSON.stringify(message),
       headers: { "Content-Type": "application/json" },
     });
+
     const contentType = response.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
+    if (contentType?.includes("application/json")) {
       return await response.json();
     }
     return await response.text();
